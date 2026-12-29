@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#12272b">
+<title>松际山谷 · 冬日漫游 | 筏喻生态村</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="viewer" aria-label="松际山谷实景浏览器">
+ <div id="field">
+  <div id="pictures"></div>
+  <canvas id="land" hidden></canvas>
+  <canvas id="weatherFX" hidden></canvas>
+  <div id="markers"></div>
+ </div>
+ <div id="shade"></div>
+ <header>
+  <div class="brand"><svg width="54" height="46" viewBox="0 0 60 50" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m3 35 15-22 7 10L37 5l20 30M12 35l11-15m-6 15 20-30m-9 22 4 4 6-10 9 14M3 40q12-4 27 0t27 0M14 46q7-3 16-1t15 1"/><circle cx="9" cy="12" r="3" fill="currentColor" stroke="none"/></svg><div><b>松际山谷</b><span>SONGJI VALLEY</span></div></div>
+  <nav class="modes glass" aria-label="浏览模式"><button id="photoBtn" aria-pressed="true"><i data-i="image"></i>航拍实景</button><button id="walkBtn" aria-pressed="false"><i data-i="cube"></i>三维漫游</button><button id="gameBtn" aria-pressed="false"><i data-i="waves"></i>冰浮体验</button></nav>
+  <div class="tools"><button class="round glass" id="time" title="时间流逝" aria-label="时间流逝" aria-expanded="false"><i data-i="clock"></i><span>10:00</span></button>
+   <button class="round glass" id="camera" title="拍明信片" aria-label="拍明信片"><i data-i="camera"></i></button>
+   <button class="round glass" id="sound" title="环境音" aria-label="环境音" aria-pressed="false"><i data-i="mute"></i></button>
+   <button class="round glass" id="help" title="浏览帮助" aria-label="浏览帮助"><i data-i="help"></i></button>
+   <button class="round glass" id="full" title="全屏" aria-label="全屏"><i data-i="full"></i></button>
+  </div>
+ </header>
+ <div class="side glass">
+  <button id="plus" title="放大" aria-label="放大"><i data-i="plus"></i></button>
+  <button id="home" title="重置视角" aria-label="重置视角"><i data-i="center"></i></button>
+  <button id="minus" title="缩小" aria-label="缩小"><i data-i="minus"></i></button>
+ </div>
+ <div id="notice" aria-live="polite" hidden></div>
+ <div id="joy" hidden><div></div></div>
+ <div id="walkTools" hidden><button id="clay" class="glass pill" aria-pressed="false"><i data-i="layer"></i><span>白模</span></button><button id="person" class="glass pill" aria-pressed="false"><i data-i="waves"></i><span>开始冰浮</span></button><span id="walkHint">W A S D 移动 · 拖动环视</span></div>
+ <section id="hud" hidden>
+   <div id="mission" class="glass">
+    <div class="missionMark"><i data-i="flag"></i></div><div><b id="goal"></b><span id="direction"></span></div><div id="course"><b></b><b></b><b></b></div>
+   </div>
+   <div id="headway" class="glass"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="23" stroke-dasharray="1 5.02"/><path id="needle" d="M30 10 22 40 30 35 38 40Z"/></svg><span id="distance"></span></div>
+   <div id="controls" class="glass">
+     <button id="viewBtn"><i data-i="person"></i><span>第三人称</span></button>
+     <button id="baseBtn"><i data-i="cabin"></i><span>进暖屋</span></button>
+     <button id="guideBtn" aria-pressed="false"><i data-i="route"></i><span>自动带路</span></button>
+     <button id="actionBtn"><i data-i="waves"></i><span>下水</span></button>
+   </div>
+ </section>
+ <section id="climate" class="glass" aria-label="时间与天气" hidden>
+    <div class="row"><b>时间与天气</b><button aria-label="收起时间与天气" id="closeSky"><i data-i="x"></i></button></div>
+    <div class="row"><output id="now">10:00</output><button id="runTime" aria-pressed="false">播放昼夜</button></div>
+    <input aria-label="时间" type="range" id="hour" min="0" max="1439" step="1" value="600">
+    <div class="row presets"><button data-h="7">清晨</button><button data-h="12">正午</button><button data-h="17">日落</button><button data-h="22">星夜</button></div>
+    <div class="row speed"><span>流逝速度</span><button data-rate="1">1×</button><button data-rate="4">4×</button><button data-rate="8">8×</button></div>
+    <div class="row weather"><button data-w="0">晴天</button><button data-w="1">飘雪</button><button data-w="2">风雪</button><button data-w="3">薄雾</button></div>
+ </section>
+ <section class="caption">
+  <div class="location"><i data-i="pin"></i>筏喻生态村<span></span>冬日漫游</div>
+  <h1 id="place" aria-live="polite">山谷全景</h1>
+  <div id="angles" aria-label="切换航拍角度"></div>
+ </section>
+ <div class="actions">
+  <button class="glass round" id="infoBtn" aria-label="地点介绍与语音导览" title="地点介绍与语音导览"><i data-i="info"></i></button>
+  <button class="glass pill" id="mapBtn"><i data-i="map"></i>导览地图</button>
+  <button class="pill play" id="filmBtn"><i data-i="play"></i>播放短片 <small>40s</small></button>
+ </div>
+ <footer><div id="rail" aria-label="选择地点"></div></footer>
+</main>
+<dialog id="modal"><button class="round glass" id="close" aria-label="关闭"><i data-i="x"></i></button><article id="panel"></article></dialog>
+<audio id="ambience" loop preload="none"></audio>
+<script src="model.js"></script><script src="walk.js"></script><script src="app.js"></script>
+</body></html>
